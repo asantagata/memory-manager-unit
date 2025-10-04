@@ -1,0 +1,12 @@
+4,map,0,0
+0,map,0,200
+0,store,0,3000
+0,store,7,26
+0,map,28,0
+0,store,7,26
+0,map,0,0
+0,store,7,26
+0,map,0,1
+0,store,7,26
+0,map,28,1
+0,load,7,0

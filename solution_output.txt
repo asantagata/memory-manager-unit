@@ -1,0 +1,381 @@
+Script started on 2024-02-10 15:48:04-05:00 [TERM="xterm-256color" TTY="/dev/pts/2" COLUMNS="80" LINES="24"]
+student@csvm-202312:~/Desktop/project_3$ make
+gcc -o mmu mmu.c
+student@csvm-202312:~/Desktop/project_3$ ./mmu
+Instruction? 0,map,0,0
+Put page table for PID 0 into physical frame 0
+Mapped virtual address 0 (page 0) into physical frame 1
+
+TABLES: 00 FF FF FF
+PAGE 0: 00 01 FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+PAGE 1: FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+PAGE 2: FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+PAGE 3: FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+
+Instruction? 2,map,0,0
+Put page table for PID 2 into physical frame 2
+Mapped virtual address 0 (page 0) into physical frame 3
+
+TABLES: 00 FF 02 FF
+PAGE 0: 00 01 FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+PAGE 1: FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+PAGE 2: 00 03 FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+PAGE 3: FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+
+Instruction? 3,map,0,0
+Swapped frame 1 to disk at slot 0
+Put page table for PID 3 into physical frame 1
+Swapped frame 2 to disk at slot 1
+Mapped virtual address 0 (page 0) into physical frame 2
+
+TABLES: 00 FF 05 01
+PAGE 0: 00 04 FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+PAGE 1: 00 02 FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+PAGE 2: FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+PAGE 3: FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+DISK 4: FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+DISK 5: 00 03 FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+
+Instruction? 3,store,0,0
+Error: writes are not allowed to this page
+Instruction? 3,map,0,1
+Updating permissions for virtual page 0 (frame 2)
+
+TABLES: 00 FF 05 01
+PAGE 0: 00 04 FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+PAGE 1: 01 02 FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+PAGE 2: FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+PAGE 3: FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+DISK 4: FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+DISK 5: 00 03 FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+
+Instruction? 3,store,0,0
+Stored value 0 at virtual address 0 (physical address 32)
+
+TABLES: 00 FF 05 01
+PAGE 0: 00 04 FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+PAGE 1: 01 02 FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+PAGE 2: 00 FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+PAGE 3: FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+DISK 4: FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+DISK 5: 00 03 FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+
+Instruction? 3,load,0,0
+The value 0 is at virtual address 0 (physical address 32)
+
+TABLES: 00 FF 05 01
+PAGE 0: 00 04 FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+PAGE 1: 01 02 FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+PAGE 2: 00 FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+PAGE 3: FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+DISK 4: FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+DISK 5: 00 03 FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+
+Instruction? ^C
+student@csvm-202312:~/Desktop/project_3$ ./mmu example1.txt
+Instruction? 0,map,0,1
+Put page table for PID 0 into physical frame 0
+Mapped virtual address 0 (page 0) into physical frame 1
+
+TABLES: 00 FF FF FF
+PAGE 0: 01 01 FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+PAGE 1: FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+PAGE 2: FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+PAGE 3: FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+
+Instruction? 0,store,0,0
+Stored value 0 at virtual address 0 (physical address 16)
+
+TABLES: 00 FF FF FF
+PAGE 0: 01 01 FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+PAGE 1: 00 FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+PAGE 2: FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+PAGE 3: FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+
+Instruction? 1,map,0,1
+Put page table for PID 1 into physical frame 2
+Mapped virtual address 0 (page 0) into physical frame 3
+
+TABLES: 00 02 FF FF
+PAGE 0: 01 01 FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+PAGE 1: 00 FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+PAGE 2: 01 03 FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+PAGE 3: FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+
+Instruction? 1,store,0,1
+Stored value 1 at virtual address 0 (physical address 48)
+
+TABLES: 00 02 FF FF
+PAGE 0: 01 01 FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+PAGE 1: 00 FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+PAGE 2: 01 03 FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+PAGE 3: 01 FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+
+Instruction? 2,map,0,1
+Swapped frame 1 to disk at slot 0
+Put page table for PID 2 into physical frame 1
+Swapped frame 2 to disk at slot 1
+Mapped virtual address 0 (page 0) into physical frame 2
+
+TABLES: 00 05 01 FF
+PAGE 0: 01 04 FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+PAGE 1: 01 02 FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+PAGE 2: FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+PAGE 3: 01 FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+DISK 4: 00 FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+DISK 5: 01 03 FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+
+Instruction? 2,store,0,2
+Stored value 2 at virtual address 0 (physical address 32)
+
+TABLES: 00 05 01 FF
+PAGE 0: 01 04 FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+PAGE 1: 01 02 FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+PAGE 2: 02 FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+PAGE 3: 01 FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+DISK 4: 00 FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+DISK 5: 01 03 FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+
+Instruction? 2,map,20,0
+Swapped frame 3 to disk at slot 2
+Mapped virtual address 20 (page 1) into physical frame 3
+
+TABLES: 00 05 01 FF
+PAGE 0: 01 04 FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+PAGE 1: 01 02 00 03 FF FF FF FF FF FF FF FF FF FF FF FF
+PAGE 2: 02 FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+PAGE 3: FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+DISK 4: 00 FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+DISK 5: 01 06 FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+DISK 6: 01 FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+
+Instruction? 0,store,0,16
+Swapped frame 0 to disk at slot 0
+Swapped disk slot 0 to frame 0
+Stored value 16 at virtual address 0 (physical address 0)
+
+TABLES: 04 05 01 FF
+PAGE 0: 10 FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+PAGE 1: 01 02 00 03 FF FF FF FF FF FF FF FF FF FF FF FF
+PAGE 2: 02 FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+PAGE 3: FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+DISK 4: 01 00 FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+DISK 5: 01 06 FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+DISK 6: 01 FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+
+Instruction? 0,load,0,0
+The value 16 is at virtual address 0 (physical address 0)
+
+TABLES: 04 05 01 FF
+PAGE 0: 10 FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+PAGE 1: 01 02 00 03 FF FF FF FF FF FF FF FF FF FF FF FF
+PAGE 2: 02 FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+PAGE 3: FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+DISK 4: 01 00 FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+DISK 5: 01 06 FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+DISK 6: 01 FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+
+Instruction? End of file reached.
+student@csvm-202312:~/Desktop/project_3$ ./mmu example2.txt
+Instruction? 3,map,0,1
+Put page table for PID 3 into physical frame 0
+Mapped virtual address 0 (page 0) into physical frame 1
+
+TABLES: FF FF FF 00
+PAGE 0: 01 01 FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+PAGE 1: FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+PAGE 2: FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+PAGE 3: FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+
+Instruction? 3,store,0,38
+Stored value 38 at virtual address 0 (physical address 16)
+
+TABLES: FF FF FF 00
+PAGE 0: 01 01 FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+PAGE 1: 26 FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+PAGE 2: FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+PAGE 3: FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+
+Instruction? 3,store,1,39
+Stored value 39 at virtual address 1 (physical address 17)
+
+TABLES: FF FF FF 00
+PAGE 0: 01 01 FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+PAGE 1: 26 27 FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+PAGE 2: FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+PAGE 3: FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+
+Instruction? 3,store,2,40
+Stored value 40 at virtual address 2 (physical address 18)
+
+TABLES: FF FF FF 00
+PAGE 0: 01 01 FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+PAGE 1: 26 27 28 FF FF FF FF FF FF FF FF FF FF FF FF FF
+PAGE 2: FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+PAGE 3: FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+
+Instruction? 3,map,16,1
+Mapped virtual address 16 (page 1) into physical frame 2
+
+TABLES: FF FF FF 00
+PAGE 0: 01 01 01 02 FF FF FF FF FF FF FF FF FF FF FF FF
+PAGE 1: 26 27 28 FF FF FF FF FF FF FF FF FF FF FF FF FF
+PAGE 2: FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+PAGE 3: FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+
+Instruction? 3,store,16,41
+Stored value 41 at virtual address 16 (physical address 32)
+
+TABLES: FF FF FF 00
+PAGE 0: 01 01 01 02 FF FF FF FF FF FF FF FF FF FF FF FF
+PAGE 1: 26 27 28 FF FF FF FF FF FF FF FF FF FF FF FF FF
+PAGE 2: 29 FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+PAGE 3: FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+
+Instruction? 3,store,17,42
+Stored value 42 at virtual address 17 (physical address 33)
+
+TABLES: FF FF FF 00
+PAGE 0: 01 01 01 02 FF FF FF FF FF FF FF FF FF FF FF FF
+PAGE 1: 26 27 28 FF FF FF FF FF FF FF FF FF FF FF FF FF
+PAGE 2: 29 2A FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+PAGE 3: FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+
+Instruction? 3,map,32,1
+Mapped virtual address 32 (page 2) into physical frame 3
+
+TABLES: FF FF FF 00
+PAGE 0: 01 01 01 02 01 03 FF FF FF FF FF FF FF FF FF FF
+PAGE 1: 26 27 28 FF FF FF FF FF FF FF FF FF FF FF FF FF
+PAGE 2: 29 2A FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+PAGE 3: FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+
+Instruction? 3,store,32,45
+Stored value 45 at virtual address 32 (physical address 48)
+
+TABLES: FF FF FF 00
+PAGE 0: 01 01 01 02 01 03 FF FF FF FF FF FF FF FF FF FF
+PAGE 1: 26 27 28 FF FF FF FF FF FF FF FF FF FF FF FF FF
+PAGE 2: 29 2A FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+PAGE 3: 2D FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+
+Instruction? 3,map,48,1
+Swapped frame 1 to disk at slot 0
+Mapped virtual address 48 (page 3) into physical frame 1
+
+TABLES: FF FF FF 00
+PAGE 0: 01 04 01 02 01 03 01 01 FF FF FF FF FF FF FF FF
+PAGE 1: FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+PAGE 2: 29 2A FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+PAGE 3: 2D FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+DISK 4: 26 27 28 FF FF FF FF FF FF FF FF FF FF FF FF FF
+
+Instruction? 3,store,63,63
+Stored value 63 at virtual address 63 (physical address 31)
+
+TABLES: FF FF FF 00
+PAGE 0: 01 04 01 02 01 03 01 01 FF FF FF FF FF FF FF FF
+PAGE 1: FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF 3F
+PAGE 2: 29 2A FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+PAGE 3: 2D FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+DISK 4: 26 27 28 FF FF FF FF FF FF FF FF FF FF FF FF FF
+
+Instruction? 3,load,1,0
+Swapped frame 2 to disk at slot 0
+Swapped disk slot 0 to frame 2
+The value 39 is at virtual address 1 (physical address 33)
+
+TABLES: FF FF FF 00
+PAGE 0: 01 02 01 04 01 03 01 01 FF FF FF FF FF FF FF FF
+PAGE 1: FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF 3F
+PAGE 2: 26 27 28 FF FF FF FF FF FF FF FF FF FF FF FF FF
+PAGE 3: 2D FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+DISK 4: 29 2A FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+
+Instruction? 3,load,1,0
+The value 39 is at virtual address 1 (physical address 33)
+
+TABLES: FF FF FF 00
+PAGE 0: 01 02 01 04 01 03 01 01 FF FF FF FF FF FF FF FF
+PAGE 1: FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF 3F
+PAGE 2: 26 27 28 FF FF FF FF FF FF FF FF FF FF FF FF FF
+PAGE 3: 2D FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+DISK 4: 29 2A FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+
+Instruction? End of file reached.
+student@csvm-202312:~/Desktop/project_3$ ./mmu example3.txt
+Instruction? 4,map,0,0
+Error: invalid PID '4'
+Instruction? 0,map,0,200
+Error: invalid rw_bit '200'; use 0=read, 1=read/write
+Instruction? 0,store,0,3000
+Error: invalid value '3000'
+Instruction? 0,store,7,26
+Error: No page table for this process
+Instruction? 0,map,28,0
+Put page table for PID 0 into physical frame 0
+Mapped virtual address 28 (page 1) into physical frame 1
+
+TABLES: 00 FF FF FF
+PAGE 0: FF FF 00 01 FF FF FF FF FF FF FF FF FF FF FF FF
+PAGE 1: FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+PAGE 2: FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+PAGE 3: FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+
+Instruction? 0,store,7,26
+Error: No page for address 7
+Instruction? 0,map,0,0
+Mapped virtual address 0 (page 0) into physical frame 2
+
+TABLES: 00 FF FF FF
+PAGE 0: 00 02 00 01 FF FF FF FF FF FF FF FF FF FF FF FF
+PAGE 1: FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+PAGE 2: FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+PAGE 3: FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+
+Instruction? 0,store,7,26
+Error: writes are not allowed to this page
+Instruction? 0,map,0,1
+Updating permissions for virtual page 0 (frame 2)
+
+TABLES: 00 FF FF FF
+PAGE 0: 01 02 00 01 FF FF FF FF FF FF FF FF FF FF FF FF
+PAGE 1: FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+PAGE 2: FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+PAGE 3: FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+
+Instruction? 0,store,7,26
+Stored value 26 at virtual address 7 (physical address 39)
+
+TABLES: 00 FF FF FF
+PAGE 0: 01 02 00 01 FF FF FF FF FF FF FF FF FF FF FF FF
+PAGE 1: FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+PAGE 2: FF FF FF FF FF FF FF 1A FF FF FF FF FF FF FF FF
+PAGE 3: FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+
+Instruction? 0,map,28,1
+Updating permissions for virtual page 1 (frame 1)
+
+TABLES: 00 FF FF FF
+PAGE 0: 01 02 01 01 FF FF FF FF FF FF FF FF FF FF FF FF
+PAGE 1: FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+PAGE 2: FF FF FF FF FF FF FF 1A FF FF FF FF FF FF FF FF
+PAGE 3: FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+
+Instruction? 0,load,7,0
+The value 26 is at virtual address 7 (physical address 39)
+
+TABLES: 00 FF FF FF
+PAGE 0: 01 02 01 01 FF FF FF FF FF FF FF FF FF FF FF FF
+PAGE 1: FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+PAGE 2: FF FF FF FF FF FF FF 1A FF FF FF FF FF FF FF FF
+PAGE 3: FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+
+Instruction? End of file reached.
+student@csvm-202312:~/Desktop/project_3$ ^C
+student@csvm-202312:~/Desktop/project_3$ make clean
+rm -f mmu
+student@csvm-202312:~/Desktop/project_3$ exit
+exit
+
+Script done on 2024-02-10 15:49:27-05:00 [COMMAND_EXIT_CODE="0"]
